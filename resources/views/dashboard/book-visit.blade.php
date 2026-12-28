@@ -1,8 +1,4 @@
-@extends('layouts.app')
-
-@section('title', 'Book visit · Shiva Studio')
-
-@section('content')
+<x-layouts.app title="Book visit · Shiva Studio">
     <section class="mx-auto max-w-xl">
         <div class="mb-8">
             <p class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary">Visit booking</p>
@@ -23,4 +19,4 @@
             </button>
         </form>
     </section>
-@endsection
+</x-layouts.app>

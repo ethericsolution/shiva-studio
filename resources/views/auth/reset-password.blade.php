@@ -1,8 +1,4 @@
-@extends('layouts.app')
-
-@section('title', 'Choose a new password · Shiva Studio')
-
-@section('content')
+<x-layouts.app title="Choose a new password · Shiva Studio">
     <section class="mx-auto max-w-md">
         <div class="mb-8">
             <p class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary">Account recovery</p>
@@ -32,4 +28,4 @@
             </button>
         </form>
     </section>
-@endsection
+</x-layouts.app>

@@ -1,8 +1,4 @@
-@extends('layouts.app', ['adminArea' => true])
-
-@section('title', 'Admin sign in · Shiva Studio')
-
-@section('content')
+<x-layouts.app title="Admin sign in · Shiva Studio" :admin-area="true">
     <section class="mx-auto max-w-md">
         <div class="mb-8">
             <p class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary">Administrator access</p>
@@ -32,4 +28,4 @@
             </button>
         </form>
     </section>
-@endsection
+</x-layouts.app>

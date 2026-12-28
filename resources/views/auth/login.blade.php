@@ -1,8 +1,4 @@
-@extends('layouts.app')
-
-@section('title', 'Sign in · Shiva Studio')
-
-@section('content')
+<x-layouts.app title="Sign in · Shiva Studio">
     <section class="mx-auto max-w-md">
         <div class="mb-8">
             <p class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary">Welcome back</p>
@@ -40,4 +36,4 @@
             <a href="{{ route('register') }}" class="font-medium text-primary hover:text-primary-dark">Create an account</a>
         </p>
     </section>
-@endsection
+</x-layouts.app>

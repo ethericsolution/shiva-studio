@@ -1,19 +1,10 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="description" content="Shiva Studio is a luxury nail salon offering manicures, pedicures, nail art and beauty treatments.">
-        <title>Shiva Studio | Luxury Nail Salon</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="overflow-x-clip bg-cream font-sans leading-relaxed text-dark antialiased">
-        @include('partials.site-header', ['landing' => true])
-
-        <main>
+<x-layouts.app
+    title="Shiva Studio | Luxury Nail Salon"
+    description="Shiva Studio is a luxury nail salon offering manicures, pedicures, nail art and beauty treatments."
+    body-class="overflow-x-clip bg-cream font-sans leading-relaxed text-dark antialiased"
+    main-class="grow"
+    :landing="true"
+>
             <section class="grid min-h-[100svh] items-end bg-[linear-gradient(180deg,rgba(255,250,247,0.96)_0%,rgba(255,250,247,0.88)_42%,rgba(255,250,247,0.55)_100%),url('https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1200&q=85')] bg-cover bg-center pb-12 pt-28 sm:items-center sm:pb-16 sm:pt-24 md:min-h-[750px] md:bg-[linear-gradient(90deg,rgba(255,250,247,0.98)_0%,rgba(255,250,247,0.8)_45%,rgba(255,250,247,0.18)_100%),url('https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1800&q=85')] md:pb-0">
                 <div class="mx-auto w-[min(1120px,92%)]">
                     <div class="max-w-[700px]">
@@ -172,8 +163,4 @@
                     </div>
                 </div>
             </section>
-        </main>
-
-        @include('partials.site-footer')
-    </body>
-</html>
+</x-layouts.app>

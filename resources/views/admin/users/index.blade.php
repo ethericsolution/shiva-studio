@@ -1,8 +1,4 @@
-@extends('layouts.app', ['adminArea' => true])
-
-@section('title', 'User master · Shiva Studio')
-
-@section('content')
+<x-layouts.app title="User master · Shiva Studio" :admin-area="true">
     <section>
         <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -52,4 +48,4 @@
             @endif
         </section>
     </section>
-@endsection
+</x-layouts.app>

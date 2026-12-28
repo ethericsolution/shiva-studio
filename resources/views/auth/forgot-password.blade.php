@@ -1,8 +1,4 @@
-@extends('layouts.app')
-
-@section('title', 'Reset password · Shiva Studio')
-
-@section('content')
+<x-layouts.app title="Reset password · Shiva Studio">
     <section class="mx-auto max-w-md">
         <div class="mb-8">
             <p class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary">Account recovery</p>
@@ -26,4 +22,4 @@
             <a href="{{ route('login') }}" class="font-medium text-primary hover:text-primary-dark">Back to sign in</a>
         </p>
     </section>
-@endsection
+</x-layouts.app>

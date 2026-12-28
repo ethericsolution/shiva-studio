@@ -1,8 +1,4 @@
-@extends('layouts.app', ['adminArea' => true])
-
-@section('title', 'Admin dashboard · Shiva Studio')
-
-@section('content')
+<x-layouts.app title="Admin dashboard · Shiva Studio" :admin-area="true">
     <section>
         <div class="mb-10">
             <p class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary">Administration</p>
@@ -23,4 +19,4 @@
             </a>
         </section>
     </section>
-@endsection
+</x-layouts.app>

@@ -1,8 +1,4 @@
-@extends('layouts.app')
-
-@section('title', 'Dashboard · Shiva Studio')
-
-@section('content')
+<x-layouts.app title="Dashboard · Shiva Studio">
     <section>
         <div class="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -82,4 +78,4 @@
             @endif
         </div>
     </section>
-@endsection
+</x-layouts.app>
