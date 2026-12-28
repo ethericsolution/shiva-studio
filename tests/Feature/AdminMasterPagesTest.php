@@ -33,6 +33,7 @@ class AdminMasterPagesTest extends TestCase
         $firstUser = User::factory()->create([
             'name' => 'Customer 1',
             'email' => 'customer1@example.com',
+            'phone' => '+1 555 111 2222',
             'created_at' => now()->subMinute(),
         ]);
 
@@ -50,10 +51,13 @@ class AdminMasterPagesTest extends TestCase
             ->assertSee('User master')
             ->assertSee('Customer 1')
             ->assertSee('Customer 15')
+            ->assertSee('User code')
+            ->assertSee($firstUser->user_code)
             ->assertDontSee('Customer 16')
             ->assertSee('page=2')
             ->assertSee('class="px-6 py-4 text-ink">1</td>', false)
-            ->assertDontSee($firstUser->user_code);
+            ->assertSee($firstUser->email)
+            ->assertSee($firstUser->phone);
 
         $this->get(route('admin.users.index', ['page' => 2]))
             ->assertOk()

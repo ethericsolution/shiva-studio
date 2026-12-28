@@ -25,6 +25,8 @@
                                 <th scope="col" class="px-6 py-3 font-medium">#</th>
                                 <th scope="col" class="px-6 py-3 font-medium">Name</th>
                                 <th scope="col" class="px-6 py-3 font-medium">Email</th>
+                                <th scope="col" class="px-6 py-3 font-medium">Phone number</th>
+                                <th scope="col" class="px-6 py-3 font-medium">User code</th>
                                 <th scope="col" class="px-6 py-3 font-medium">Joined</th>
                             </tr>
                         </thead>
@@ -34,6 +36,8 @@
                                     <td class="px-6 py-4 text-ink">{{ ($users->currentPage() - 1) * $users->perPage() + $loop->iteration }}</td>
                                     <td class="px-6 py-4 text-ink">{{ $user->name }}</td>
                                     <td class="break-all px-6 py-4 text-muted">{{ $user->email }}</td>
+                                    <td class="whitespace-nowrap px-6 py-4 text-muted">{{ $user->phone ?? '—' }}</td>
+                                    <td class="whitespace-nowrap px-6 py-4 font-mono tracking-wider text-primary-dark">{{ $user->user_code }}</td>
                                     <td class="whitespace-nowrap px-6 py-4 text-muted">{{ $user->created_at->format('M j, Y') }}</td>
                                 </tr>
                             @endforeach

@@ -53,7 +53,7 @@ class AdminAuthenticationTest extends TestCase
             ->assertSee('Customer One')
             ->assertSee('customer@example.com')
             ->assertSee('Customer Two')
-            ->assertDontSee($user->user_code);
+            ->assertSee($user->user_code);
 
         $this->get(route('admin.visits.index'))
             ->assertOk()

@@ -23,6 +23,10 @@
                     <dd class="mt-1 break-all font-medium text-ink">{{ $user->email }}</dd>
                 </div>
                 <div>
+                    <dt class="text-xs font-medium uppercase tracking-wider text-muted">Phone number</dt>
+                    <dd class="mt-1 font-medium text-ink">{{ $user->phone }}</dd>
+                </div>
+                <div>
                     <dt class="text-xs font-medium uppercase tracking-wider text-muted">Member since</dt>
                     <dd class="mt-1 font-medium text-ink">{{ $user->created_at->format('M j, Y') }}</dd>
                 </div>

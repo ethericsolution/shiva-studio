@@ -18,6 +18,20 @@ class AuthenticationTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_registration_requires_a_phone_number(): void
+    {
+        $this->post('/register', [
+            'name' => 'Visitor One',
+            'email' => 'visitor@example.com',
+            'password' => 'long-password',
+            'password_confirmation' => 'long-password',
+        ])
+            ->assertRedirect()
+            ->assertSessionHasErrors('phone');
+
+        $this->assertDatabaseMissing('users', ['email' => 'visitor@example.com']);
+    }
+
     public function test_registration_sends_an_email_verification_link_and_blocks_the_dashboard(): void
     {
         Notification::fake();
@@ -25,6 +39,7 @@ class AuthenticationTest extends TestCase
         $response = $this->post('/register', [
             'name' => 'Visitor One',
             'email' => 'visitor@example.com',
+            'phone' => '+1 555 123 4567',
             'password' => 'long-password',
             'password_confirmation' => 'long-password',
         ]);
@@ -33,6 +48,7 @@ class AuthenticationTest extends TestCase
 
         $response->assertRedirect(route('verification.notice'));
         $this->assertAuthenticatedAs($user);
+        $this->assertSame('+1 555 123 4567', $user->phone);
         $this->assertNull($user->email_verified_at);
         $this->assertSame(0, $user->visits()->count());
         Notification::assertSentTo($user, VerifyEmail::class);
@@ -49,7 +65,9 @@ class AuthenticationTest extends TestCase
 
     public function test_a_user_can_verify_their_email_with_a_signed_link(): void
     {
-        $user = User::factory()->unverified()->create();
+        $user = User::factory()->unverified()->create([
+            'phone' => '+1 555 123 4567',
+        ]);
         $verificationUrl = URL::temporarySignedRoute(
             'verification.verify',
             now()->addHour(),
@@ -69,6 +87,7 @@ class AuthenticationTest extends TestCase
             ->assertOk()
             ->assertSee('Visit history')
             ->assertSee('Account information')
+            ->assertSee('+1 555 123 4567')
             ->assertSee('No visits have been recorded yet.')
             ->assertDontSee($user->user_code);
         $this->assertSame(0, $user->visits()->count());

@@ -19,6 +19,11 @@
                     class="w-full rounded-lg border border-border bg-cream px-4 py-3 text-dark outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/10">
             </div>
             <div>
+                <label for="phone" class="mb-2 block text-sm font-medium text-ink">Phone number</label>
+                <input id="phone" name="phone" type="tel" value="{{ old('phone') }}" autocomplete="tel" required maxlength="30"
+                    class="w-full rounded-lg border border-border bg-cream px-4 py-3 text-dark outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/10">
+            </div>
+            <div>
                 <label for="password" class="mb-2 block text-sm font-medium text-ink">Password</label>
                 <input id="password" name="password" type="password" autocomplete="new-password" required
                     class="w-full rounded-lg border border-border bg-cream px-4 py-3 text-dark outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/10">
