@@ -2,8 +2,52 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+[x-cloak] {
+    display: none !important;
+}
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-primary: #6d3b46;
+    --color-primary-dark: #3b2128;
+    --color-cream: #f8f1ee;
+    --color-soft-pink: #f5e9e3;
+    --color-pink: #d8b29a;
+    --color-gold: #c29a5b;
+    --color-dark: #20191a;
+    --color-muted: #695a5d;
+    --color-border: #ead9d1;
+    --color-ink: #4d393e;
+
+    --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Playfair Display', Georgia, serif;
+
+    --shadow-soft: 0 8px 25px rgba(61, 35, 39, 0.06);
+    --shadow-lift: 0 18px 45px rgba(61, 35, 39, 0.12);
+}
+
+.about-check li {
+    display: flex;
+    gap: 0.6875rem;
+}
+
+.about-check li::before {
+    color: var(--color-primary);
+    content: '✓';
+    font-weight: 700;
+}
+
+.price-star li::before,
+.price-star-featured li::before {
+    content: '✦';
+    margin-right: 0.5625rem;
+}
+
+.price-star li::before {
+    color: var(--color-primary);
+}
+
+.price-star-featured li::before {
+    color: var(--color-pink);
 }

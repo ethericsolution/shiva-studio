@@ -7,6 +7,14 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Application features
+
+- Account registration, sign-in, sign-out, and password reset.
+- New accounts receive a signed email verification link and must verify before accessing the dashboard.
+- A six-digit visit code is assigned to each account; a dashboard visit is booked after the code is checked, once per authenticated session.
+
+Run database migrations with `php artisan migrate` before starting the application. Password resets and email verification use the configured Laravel mailer (`MAIL_MAILER`); configure a production mail transport in `.env`.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
